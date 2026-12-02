@@ -2,11 +2,11 @@
   "Regions": {
     "901": {
       "RegionID": 901,
-      "RegionCode": "ylzha",
-      "RegionName": "ylzha",
+      "RegionCode": "private",
+      "RegionName": "Private DERP",
       "Nodes": [
         {
-          "Name": "901a",
+          "Name": "private-1",
           "RegionID": 901,
           "HostName": "derper.724782.xyz",
           "DERPPort": 13477,
