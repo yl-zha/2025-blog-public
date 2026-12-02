@@ -1,0 +1,18 @@
+{
+  "Regions": {
+    "901": {
+      "RegionID": 901,
+      "RegionCode": "ylzha",
+      "RegionName": "ylzha",
+      "Nodes": [
+        {
+          "Name": "901a",
+          "RegionID": 901,
+          "HostName": "derper.724782.xyz",
+          "DERPPort": 13477,
+          "STUNPort": 13478
+        }
+      ]
+    }
+  }
+}
