@@ -10,6 +10,7 @@ import { useSize, useSizeInit } from '@/hooks/use-size'
 import { getActiveThemeId, useConfigStore } from '@/app/(home)/stores/config-store'
 import { applyThemeToDocument } from '@/config/themes'
 import { ScrollTopButton } from '@/components/scroll-top-button'
+import { BambooScrollRail } from '@/components/bamboo-scroll-rail'
 import { usePathname } from 'next/navigation'
 import MusicCard from '@/components/music-card'
 
@@ -73,6 +74,7 @@ export default function Layout({ children }: PropsWithChildren) {
 			</main>
 
 			{maxSM && init && <ScrollTopButton className='bg-brand/20 fixed right-6 bottom-8 z-50 shadow-md' />}
+			{activeThemeId === 'bamboo-ink' && <BambooScrollRail />}
 		</>
 	)
 }

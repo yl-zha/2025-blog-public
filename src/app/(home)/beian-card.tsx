@@ -38,14 +38,14 @@ export default function BeianCard() {
             <img src='/images/christmas/snow-6.webp' alt='Christmas decoration' className='pointer-events-none absolute' style={{ width: 80, right: -4, top: -10, opacity: 0.6 }} />
           </>
         )}
-        <div className="flex items-center justify-center gap-1.5 w-full px-2">
+        <div className="flex flex-wrap items-center justify-center gap-1.5 w-full px-2">
           {/* ICP备案号 */}
           {icp.text && (
             <Link 
               href={icp.link || 'https://beian.miit.gov.cn/'} 
               target='_blank' 
               rel='noopener noreferrer'
-              className='text-secondary hover:text-primary text-sm hover:underline transition-colors'
+              className='text-secondary hover:text-primary whitespace-nowrap text-xs hover:underline transition-colors'
             >
               {icp.text}
             </Link>
@@ -66,7 +66,7 @@ export default function BeianCard() {
               href={publicSecurity.link || 'http://www.beian.gov.cn/'} 
               target='_blank' 
               rel='noopener noreferrer'
-              className='text-secondary hover:text-primary text-sm hover:underline transition-colors'
+              className='text-secondary hover:text-primary whitespace-nowrap text-xs hover:underline transition-colors'
             >
               {publicSecurity.text}
             </Link>

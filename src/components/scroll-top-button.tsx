@@ -1,9 +1,12 @@
 'use client'
 
 import { useEffect, useState, useCallback } from 'react'
+import { ArrowUpToLine } from 'lucide-react'
+import { getActiveThemeId, useConfigStore } from '@/app/(home)/stores/config-store'
 import { motion } from 'motion/react'
 import TopSVG from '@/svgs/top.svg'
 import { cn } from '@/lib/utils'
+import './scroll-top-button.css'
 
 type ScrollTopButtonProps = {
 	className?: string
@@ -11,6 +14,7 @@ type ScrollTopButtonProps = {
 }
 
 export function ScrollTopButton({ className, delay }: ScrollTopButtonProps) {
+	const bamboo = useConfigStore(state => getActiveThemeId(state.siteContent) === 'bamboo-ink')
 	const [show, setShow] = useState(false)
 	const [active, setActive] = useState(false)
 	useEffect(() => {
@@ -40,9 +44,10 @@ export function ScrollTopButton({ className, delay }: ScrollTopButtonProps) {
 			whileHover={{ scale: 1.05 }}
 			whileTap={{ scale: 0.95 }}
 			onClick={handleClick}
-			aria-label='Scroll to top'
-			className={cn('card text-secondary static gap-2 rounded-full p-3 text-sm', className)}>
-			<TopSVG className='w-7' />
+			aria-label='回到顶部'
+			title='回到顶部'
+			className={bamboo ? 'ink-scroll-top' : cn('card text-secondary static gap-2 rounded-full p-3 text-sm', className)}>
+			{bamboo ? <ArrowUpToLine aria-hidden='true' size={20} strokeWidth={1.75} /> : <TopSVG className='w-7' />}
 		</motion.button>
 	)
 }

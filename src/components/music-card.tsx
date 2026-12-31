@@ -3,7 +3,8 @@
 import { useState, useRef, useEffect, useMemo, useCallback } from 'react'
 import Card from '@/components/card'
 import { useCenterStore } from '@/hooks/use-center'
-import { useConfigStore } from '../app/(home)/stores/config-store'
+import { getActiveThemeId, useConfigStore } from '../app/(home)/stores/config-store'
+import MusicSparks from './music-sparks'
 import { CARD_SPACING } from '@/consts'
 import MusicSVG from '@/svgs/music.svg'
 import PlaySVG from '@/svgs/play.svg'
@@ -19,6 +20,7 @@ export default function MusicCard() {
 	const pathname = usePathname()
 	const center = useCenterStore()
 	const { cardStyles, siteContent } = useConfigStore()
+	const bamboo = getActiveThemeId(siteContent) === 'bamboo-ink'
 	const styles = cardStyles.musicCard
 	const hiCardStyles = cardStyles.hiCard
 	const clockCardStyles = cardStyles.clockCard
@@ -177,7 +179,7 @@ export default function MusicCard() {
 
 	return (
 		<HomeDraggableLayer cardKey='musicCard' x={x} y={y} width={styles.width} height={styles.height}>
-			<Card order={styles.order} width={styles.width} height={styles.height} x={x} y={y} className={clsx('flex items-center gap-2', !isHomePage && 'fixed')}>
+			<Card order={styles.order} width={styles.width} height={styles.height} x={x} y={y} className={clsx('home-music flex items-center gap-2', !isHomePage && 'fixed')}>
 				{siteContent.enableChristmas && (
 					<>
 						<img src='/images/christmas/snow-10.webp' alt='' className='pointer-events-none absolute' style={{ width: 120, left: -8, top: -12, opacity: 0.8 }} />
@@ -194,7 +196,9 @@ export default function MusicCard() {
 						<>
 							<div className='text-secondary truncate text-sm'>{currentSong?.name || '未知'}</div>
 							<div className='music-progress-track relative h-1.5 rounded-full bg-white/60'>
-								<div className='bg-linear h-full rounded-full transition-all duration-300' style={{ width: `${progress}%` }} />
+								<div className='bg-linear relative h-full rounded-full transition-all duration-300' style={{ width: `${progress}%` }}>
+									{bamboo && isPlaying && <MusicSparks />}
+								</div>
 							</div>
 						</>
 					)}

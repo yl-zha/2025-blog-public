@@ -1,7 +1,7 @@
 import { useCenterStore } from '@/hooks/use-center'
 import GithubSVG from '@/svgs/github.svg'
 import { ANIMATION_DELAY, CARD_SPACING } from '@/consts'
-import { useConfigStore } from './stores/config-store'
+import { getActiveThemeId, useConfigStore } from './stores/config-store'
 import JuejinSVG from '@/svgs/juejin.svg'
 import EmailSVG from '@/svgs/email.svg'
 import XSVG from '@/svgs/x.svg'
@@ -54,6 +54,7 @@ export default function SocialButtons() {
 	const center = useCenterStore()
 	const { cardStyles, siteContent } = useConfigStore()
 	const { maxSM, init } = useSize()
+	const bamboo = getActiveThemeId(siteContent) === 'bamboo-ink'
 	const styles = cardStyles.socialButtons
 	const hiCardStyles = cardStyles.hiCard
 	const order = maxSM && init ? 0 : styles.order
@@ -70,6 +71,14 @@ export default function SocialButtons() {
 	const buttonRefs = useRef<Record<string, HTMLButtonElement | null>>({})
 
 	useEffect(() => {
+		if (bamboo) {
+			const states: Record<string, boolean> = { container: true }
+			sortedButtons.forEach(button => {
+				states[button.id] = true
+			})
+			setShowStates(states)
+			return
+		}
 		const baseDelay = order * ANIMATION_DELAY * 1000
 
 		sortedButtons.forEach((button, index) => {
@@ -82,7 +91,7 @@ export default function SocialButtons() {
 		setTimeout(() => {
 			setShowStates(prev => ({ ...prev, container: true }))
 		}, baseDelay)
-	}, [order, delay, sortedButtons])
+	}, [order, delay, sortedButtons, bamboo])
 
 	useEffect(() => {
 		const handleClickOutside = (e: MouseEvent) => {
@@ -109,7 +118,7 @@ export default function SocialButtons() {
 	const x = styles.offsetX !== null ? center.x + styles.offsetX : center.x + hiCardStyles.width / 2 - styles.width
 	const y = styles.offsetY !== null ? center.y + styles.offsetY : center.y + hiCardStyles.height / 2 + CARD_SPACING
 
-	if (!showStates.container) return null
+	if (bamboo ? !init : !showStates.container) return null
 
 	const iconMap: Record<SocialButtonType, React.ComponentType<{ className?: string }>> = {
 		github: GithubSVG,
@@ -130,13 +139,13 @@ export default function SocialButtons() {
 	}
 
 	const renderButton = (button: SocialButtonConfig) => {
-		if (!showStates[button.id]) return null
+		if (!bamboo && !showStates[button.id]) return null
 
 		const commonProps = {
-			initial: { opacity: 0, scale: 0.6 } as const,
+			initial: bamboo ? (false as const) : ({ opacity: 0, scale: 0.6 } as const),
 			animate: { opacity: 1, scale: 1 } as const,
-			whileHover: { scale: 1.05 } as const,
-			whileTap: { scale: 0.95 } as const
+			whileHover: bamboo ? undefined : ({ scale: 1.05 } as const),
+			whileTap: bamboo ? undefined : ({ scale: 0.95 } as const)
 		}
 
 		const Icon = iconMap[button.type]

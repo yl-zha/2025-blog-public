@@ -1,6 +1,8 @@
 import { useCenterStore } from '@/hooks/use-center'
 import Card from '@/components/card'
-import { getAvatarUrl, useConfigStore } from './stores/config-store'
+import Link from 'next/link'
+import { getActiveThemeId, getAvatarUrl, useConfigStore } from './stores/config-store'
+import BambooPortrait from './bamboo-portrait'
 import { HomeDraggableLayer } from './home-draggable-layer'
 
 function getGreeting() {
@@ -23,6 +25,7 @@ export default function HiCard() {
 	const greeting = getGreeting()
 	const styles = cardStyles.hiCard
 	const username = siteContent.meta.username || 'Suni'
+	const bamboo = getActiveThemeId(siteContent) === 'bamboo-ink'
 
 	const x = styles.offsetX !== null ? center.x + styles.offsetX : center.x - styles.width / 2
 	const y = styles.offsetY !== null ? center.y + styles.offsetY : center.y - styles.height / 2
@@ -46,10 +49,25 @@ export default function HiCard() {
 						/>
 					</>
 				)}
-				<img src={getAvatarUrl(siteContent)} className='hi-card-avatar mx-auto rounded-full object-cover' style={{ width: 120, height: 120, boxShadow: ' 0 16px 32px -5px #E2D9CE' }} />
-				<h1 className='font-averia mt-3 text-2xl'>
-					{greeting} <br /> I'm <span className='text-linear text-[32px]'>{username}</span> , Nice to <br /> meet you!
-				</h1>
+				{bamboo ? (
+					<BambooPortrait>
+						<>
+							<Link href='/pictures' className='hi-card-avatar-frame relative mx-auto inline-block'>
+								<img src={getAvatarUrl(siteContent)} alt='avatar' className='hi-card-avatar mx-auto rounded-full object-cover' style={{ width: 120, height: 120, boxShadow: ' 0 16px 32px -5px #E2D9CE' }} />
+							</Link>
+							<h1 className='font-averia mt-3 text-2xl'>
+								{greeting} <br /> I'm <span className='text-linear text-[32px]'>{username}</span> , Nice to <br /> meet you!
+							</h1>
+						</>
+					</BambooPortrait>
+				) : (
+					<>
+						<img src={getAvatarUrl(siteContent)} className='hi-card-avatar mx-auto rounded-full object-cover' style={{ width: 120, height: 120, boxShadow: ' 0 16px 32px -5px #E2D9CE' }} />
+						<h1 className='font-averia mt-3 text-2xl'>
+							{greeting} <br /> I'm <span className='text-linear text-[32px]'>{username}</span> , Nice to <br /> meet you!
+						</h1>
+					</>
+				)}
 			</Card>
 		</HomeDraggableLayer>
 	)

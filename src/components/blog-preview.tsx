@@ -1,11 +1,13 @@
 'use client'
 
+import { useRef } from 'react'
 import { motion } from 'motion/react'
 import { INIT_DELAY } from '@/consts'
 import { useMarkdownRender } from '@/hooks/use-markdown-render'
+import { useReadingFocus } from '@/hooks/use-reading-focus'
 import { useSize } from '@/hooks/use-size'
 import { BlogSidebar } from '@/components/blog-sidebar'
-import { useConfigStore } from '@/app/(home)/stores/config-store'
+import { getActiveThemeId, useConfigStore } from '@/app/(home)/stores/config-store'
 
 type BlogPreviewProps = {
 	markdown: string
@@ -22,6 +24,9 @@ export function BlogPreview({ markdown, title, tags, date, summary, cover, slug 
 	const { content, toc, loading } = useMarkdownRender(markdown)
 	const { siteContent } = useConfigStore()
 	const summaryInContent = siteContent.summaryInContent ?? false
+	const isBambooInk = getActiveThemeId(siteContent) === 'bamboo-ink'
+	const proseRef = useRef<HTMLDivElement>(null)
+	useReadingFocus(proseRef, isBambooInk && !loading, content)
 
 	if (loading) {
 		return <div className='text-secondary flex h-full items-center justify-center text-sm'>渲染中...</div>
@@ -47,7 +52,7 @@ export function BlogPreview({ markdown, title, tags, date, summary, cover, slug 
 
 					{summary && summaryInContent && <div className='text-secondary mt-6 cursor-text text-center text-sm'>“{summary}”</div>}
 
-					<div className='prose mt-6 max-w-none cursor-text'>{content}</div>
+					<div ref={proseRef} data-reading-focus={isBambooInk ? 'true' : undefined} className='prose mt-6 max-w-none cursor-text'>{content}</div>
 				</div>
 			</motion.article>
 
