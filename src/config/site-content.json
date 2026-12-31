@@ -130,5 +130,11 @@
 			"title": "源论坛"
 		}
 	],
-	"themeId": "bamboo-ink"
+	"themeId": "bamboo-ink",
+	"weather": {
+		"enabled": true,
+		"city": "武穴市",
+		"lat": 29.91525,
+		"lon": 115.41432
+	}
 }
