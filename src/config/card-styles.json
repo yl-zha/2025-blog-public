@@ -3,8 +3,8 @@
 		"width": 354,
 		"height": 249,
 		"order": 3,
-		"offsetX": -181,
-		"offsetY": -396,
+		"offsetX": -182,
+		"offsetY": -362,
 		"enabled": true
 	},
 	"hiCard": {
@@ -20,8 +20,8 @@
 		"height": 132,
 		"offset": 92,
 		"order": 4,
-		"offsetX": 209,
-		"offsetY": -285,
+		"offsetX": 210,
+		"offsetY": -274,
 		"enabled": true
 	},
 	"calendarCard": {
@@ -69,8 +69,8 @@
 		"height": 42,
 		"width": 180,
 		"order": 8,
-		"offsetX": 215,
-		"offsetY": -351,
+		"offsetX": 217,
+		"offsetY": -336,
 		"enabled": true
 	},
 	"navCard": {
@@ -101,16 +101,16 @@
 		"width": 439,
 		"height": 66,
 		"order": 11,
-		"offsetX": -231,
-		"offsetY": 282,
+		"offsetX": -233,
+		"offsetY": 294,
 		"enabled": true
 	},
 	"rssReader": {
 		"width": 350,
 		"height": 360,
 		"order": 9,
-		"offsetX": -175,
-		"offsetY": -112,
+		"offsetX": -179,
+		"offsetY": -90,
 		"enabled": true
 	}
 }
