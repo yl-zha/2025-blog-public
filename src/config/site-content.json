@@ -93,7 +93,7 @@
 	"wecomWebhookUrl": "https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=c8c4336c-9ba4-470a-a846-490fc75c7031",
 	"ncPhoneNumber": "",
 	"isCachePem": true,
-	"hideEditButton": false,
+	"hideEditButton": true,
 	"enableCategories": true,
 	"currentHatIndex": 3,
 	"hatFlipped": false,
