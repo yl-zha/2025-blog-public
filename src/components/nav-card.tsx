@@ -184,13 +184,13 @@ export default function NavCard() {
 				>
 					{/* Logo */}
 					<Link href='/' className='mb-8 flex flex-col items-center gap-1' onClick={() => maxSM && setMobileMenuOpen(false)}>
-						<Image src={getAvatarUrl(siteContent)} alt='avatar' width={54} height={54} className='rounded-full' style={{ boxShadow: '0 8px 16px -4px rgba(0,0,0,0.15)' }} />
+						<Image src={getAvatarUrl(siteContent)} alt='avatar' width={54} height={54} className='nav-card-avatar rounded-full' style={{ boxShadow: '0 8px 16px -4px rgba(0,0,0,0.15)' }} />
 					</Link>
 
 					{/* Nav items */}
 					<div className='relative flex flex-1 flex-col gap-3'>
 						<motion.div
-							className='pointer-events-none absolute rounded-[22px] border border-border/70 bg-card shadow-[0_10px_26px_-12px_rgba(0,0,0,0.28)]'
+							className='nav-hover-pill pointer-events-none absolute rounded-[22px] border border-border/70 bg-card shadow-[0_10px_26px_-12px_rgba(0,0,0,0.28)]'
 							layoutId='nav-hover'
 							initial={false}
 							animate={{ top: hoveredIndex * 84, left: 0, width: 72, height: 72 }}

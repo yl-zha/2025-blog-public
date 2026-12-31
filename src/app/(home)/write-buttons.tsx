@@ -67,7 +67,7 @@ export default function WriteButton() {
 						whileHover={{ scale: 1.05 }}
 						whileTap={{ scale: 0.95 }}
 						style={{ boxShadow: 'inset 0 0 12px rgba(255, 255, 255, 0.4)' }}
-						className='brand-btn whitespace-nowrap'>
+						className='home-write brand-btn whitespace-nowrap'>
 						{siteContent.enableChristmas && (
 							<>
 								<img
@@ -88,7 +88,7 @@ export default function WriteButton() {
 						whileHover={{ scale: 1.05 }}
 						whileTap={{ scale: 0.95 }}
 						onClick={handleOpenConfig}
-						className='p-2'>
+						className='home-settings p-2'>
 						<DotsSVG className='h-6 w-6' />
 					</motion.button>
 				</motion.div>

@@ -193,7 +193,7 @@ export default function MusicCard() {
 					) : (
 						<>
 							<div className='text-secondary truncate text-sm'>{currentSong?.name || '未知'}</div>
-							<div className='h-1.5 rounded-full bg-white/60'>
+							<div className='music-progress-track relative h-1.5 rounded-full bg-white/60'>
 								<div className='bg-linear h-full rounded-full transition-all duration-300' style={{ width: `${progress}%` }} />
 							</div>
 						</>
@@ -204,7 +204,7 @@ export default function MusicCard() {
 					<button onClick={goPrev} className='flex h-8 w-8 items-center justify-center rounded-full bg-white transition-opacity hover:opacity-80'>
 						<ChevronLeft className='text-brand h-4 w-4' />
 					</button>
-					<button onClick={togglePlayPause} disabled={musicList.length === 0} className='flex h-8 w-8 items-center justify-center rounded-full bg-white transition-opacity hover:opacity-80 disabled:opacity-40'>
+					<button onClick={togglePlayPause} disabled={musicList.length === 0} className='music-play-btn flex h-8 w-8 items-center justify-center rounded-full bg-white transition-opacity hover:opacity-80 disabled:opacity-40'>
 						{isPlaying ? <Pause className='text-brand h-4 w-4' /> : <PlaySVG className='text-brand ml-0.5 h-4 w-4' />}
 					</button>
 					<button onClick={goNext} className='flex h-8 w-8 items-center justify-center rounded-full bg-white transition-opacity hover:opacity-80'>
