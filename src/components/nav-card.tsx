@@ -190,10 +190,10 @@ export default function NavCard() {
 					{/* Nav items */}
 					<div className='relative flex flex-1 flex-col gap-3'>
 						<motion.div
-							className='absolute left-1.5 rounded-full border border-border/60 bg-card'
+							className='pointer-events-none absolute rounded-[22px] border border-border/70 bg-card shadow-[0_10px_26px_-12px_rgba(0,0,0,0.28)]'
 							layoutId='nav-hover'
 							initial={false}
-							animate={{ top: hoveredIndex * 84, left: 0, width: 'calc(100% - 12px)', height: 72 }}
+							animate={{ top: hoveredIndex * 84, left: 0, width: 72, height: 72 }}
 							transition={{ type: 'spring', stiffness: 400, damping: 30 }}
 						/>
 						{list.map((item, index) => (
