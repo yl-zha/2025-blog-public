@@ -2,8 +2,23 @@ import { create } from 'zustand'
 import siteContent from '@/config/site-content.json'
 import cardStyles from '@/config/card-styles.json'
 
-export type SiteContent = typeof siteContent
+export type SiteContent = typeof siteContent & {
+	/** 可选：设置中心写入的主题标识（不写不影响原有 theme 字段） */
+	themeId?: string
+	/** 可选：头像/图标更换后的缓存版本号 */
+	avatarVersion?: number
+	faviconVersion?: number
+}
+
 export type CardStyles = typeof cardStyles
+
+export function getAvatarUrl(content?: Partial<SiteContent>): string {
+	return content?.avatarVersion ? `/images/avatar.png?v=${content.avatarVersion}` : '/images/avatar.png'
+}
+
+export function getFaviconUrl(content?: Partial<SiteContent>): string {
+	return content?.faviconVersion ? `/favicon.png?v=${content.faviconVersion}` : '/favicon.png'
+}
 
 interface ConfigStore {
 	siteContent: SiteContent
@@ -42,4 +57,3 @@ export const useConfigStore = create<ConfigStore>((set, get) => ({
 		set({ configDialogOpen: open })
 	}
 }))
-

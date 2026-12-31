@@ -9,7 +9,6 @@ import ShareCard from '@/app/(home)/share-card'
 import AritcleCard from '@/app/(home)/aritcle-card'
 import WriteButtons from '@/app/(home)/write-buttons'
 import LikePosition from './like-position'
-import HatCard from './hat-card'
 import BeianCard from './beian-card'
 import RssReader from './rss-reader'
 import { useSize } from '@/hooks/use-size'
@@ -125,9 +124,6 @@ export default function Home() {
 				)}
 				{cardStyles.likePosition?.enabled !== false && (
 					<LazyMount><LikePosition /></LazyMount>
-				)}
-				{cardStyles.hatCard?.enabled !== false && (
-					<LazyMount><HatCard /></LazyMount>
 				)}
 				{cardStyles.beianCard?.enabled !== false && (
 					<LazyMount><BeianCard /></LazyMount>
