@@ -37,13 +37,9 @@
 		{
 			"id": "",
 			"url": ""
-		},
-		{
-			"id": "url-1785849060459",
-			"url": "https://www.bing.com/th?id=OHR.AdorableOwlet_ZH-CN6929234033_1920x1080.jpg"
 		}
 	],
-	"currentBackgroundImageId": "url-1785849060459",
+	"currentBackgroundImageId": "",
 	"socialButtons": [
 		{
 			"id": "github",
