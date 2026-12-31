@@ -18,6 +18,8 @@ export interface ThemePreset {
 	tag: string
 	isDark?: boolean
 	useBubbles?: boolean
+	/** 可选：该主题专属的首图（首页首图卡在主题启用时优先使用） */
+	heroImage?: string
 	backgroundColors: string[]
 	tokens: ThemeTokens
 	preview: {
@@ -151,6 +153,7 @@ export const THEME_PRESETS: ThemePreset[] = [
 		name: '墨竹',
 		subtitle: '竹影入雾，白花映金，青白宣纸衬墨色',
 		tag: '青竹 · 描金',
+		heroImage: '/images/art/bamboo-lake.webp',
 		backgroundColors: ['#E7EFE8', '#C3D1C4', '#FFFDF2'],
 		tokens: {
 			colorBrand: '#285D49',

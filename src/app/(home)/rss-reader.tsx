@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef } from 'react'
 import Card from '@/components/card'
-import { useConfigStore } from './stores/config-store'
+import { getActiveThemeId, useConfigStore } from './stores/config-store'
 import { useCenterStore } from '@/hooks/use-center'
 import { CARD_SPACING } from '@/consts'
 import { HomeDraggableLayer } from './home-draggable-layer'
@@ -37,6 +37,8 @@ export default function RssReader() {
 	const hiCardStyles = cardStyles.hiCard
 	const show = cardStyles.rssReader?.enabled !== false
 	const center = useCenterStore()
+	const theme = getActiveThemeId(siteContent)
+	const isDark = theme === 'lotus-moonlight'
 
 	const [feeds, setFeeds] = useState<Feed[]>([])
 	const [currentFeedIndex, setCurrentFeedIndex] = useState(0)
@@ -78,6 +80,15 @@ export default function RssReader() {
 
 	if (!show || styles?.enabled === false) return null
 
+	// 主题下使用各自配色：深色主题用低透明度浅色块，浅色主题用低透明度暗色块
+	const tabBase = isDark
+		? 'border border-transparent bg-white/10 text-secondary hover:bg-white/16'
+		: 'border border-transparent bg-black/5 text-secondary hover:bg-black/8'
+	const itemBase = isDark
+		? 'bg-white/8 hover:bg-white/14'
+		: 'bg-black/4 hover:bg-black/7'
+	const tabActive = 'bg-brand text-white border border-transparent shadow-sm'
+
 	return (
 		<HomeDraggableLayer cardKey='rssReader' x={x} y={y} width={styles?.width || 360} height={styles?.height || 400}>
 			<Card
@@ -86,7 +97,7 @@ export default function RssReader() {
 				height={styles?.height || 400}
 				x={x}
 				y={y}
-				className='max-sm:static'
+				className='home-rss max-sm:static'
 			>
 				{siteContent.enableChristmas && (
 					<>
@@ -103,9 +114,7 @@ export default function RssReader() {
 									key={feed.url}
 									onClick={() => setCurrentFeedIndex(index)}
 									className={`whitespace-nowrap rounded-full px-2 py-0.5 text-base transition-colors ${
-										index === currentFeedIndex
-											? 'bg-brand text-white'
-											: 'bg-white/30 text-secondary hover:bg-white/40'
+										index === currentFeedIndex ? tabActive : tabBase
 									}`}>
 									{feed.title || `源 ${index + 1}`}
 								</button>
@@ -131,7 +140,7 @@ export default function RssReader() {
 										href={item.link}
 										target='_blank'
 										rel='noopener noreferrer'
-										className='block rounded-lg bg-white/20 p-2 transition-colors hover:bg-white/30'
+										className={`block rounded-lg p-2 transition-colors ${itemBase} border border-transparent`}
 									>
 										<div className='truncate text-base font-medium text-primary'>{item.title}</div>
 										<div className='mt-0.5 text-xs text-secondary'>{item.pubDate}</div>

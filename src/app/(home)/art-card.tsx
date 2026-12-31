@@ -1,6 +1,7 @@
 import Card from '@/components/card'
 import { useCenterStore } from '@/hooks/use-center'
-import { useConfigStore } from './stores/config-store'
+import { getActiveThemeId, useConfigStore } from './stores/config-store'
+import { getThemePreset } from '@/config/themes'
 import { CARD_SPACING } from '@/consts'
 import { useRouter } from 'next/navigation'
 import { HomeDraggableLayer } from './home-draggable-layer'
@@ -15,10 +16,13 @@ export default function ArtCard() {
 	const x = styles.offsetX !== null ? center.x + styles.offsetX : center.x - styles.width / 2
 	const y = styles.offsetY !== null ? center.y + styles.offsetY : center.y - hiCardStyles.height / 2 - styles.height - CARD_SPACING
 
+	const themeId = getActiveThemeId(siteContent)
+	const themeHero = getThemePreset(themeId).heroImage
+	// 主题自带专属首图时优先显示主题图；否则沿用用户当前选中的首图
 	const artImages = siteContent.artImages ?? []
 	const currentId = siteContent.currentArtImageId
 	const currentArt = (currentId ? artImages.find(item => item.id === currentId) : undefined) ?? artImages[0]
-	const artUrl = currentArt?.url || '/images/art/cat.png'
+	const artUrl = themeHero || currentArt?.url || '/images/art/cat.png'
 
 	return (
 		<HomeDraggableLayer cardKey='artCard' x={x} y={y} width={styles.width} height={styles.height}>

@@ -31,7 +31,7 @@ export default function BeianCard() {
 
   return (
     <HomeDraggableLayer cardKey='beianCard' x={x} y={y} width={styles.width} height={styles.height}>
-      <Card order={styles.order} width={styles.width} height={styles.height} x={x} y={y} className='flex items-center justify-center max-sm:static'>
+      <Card order={styles.order} width={styles.width} height={styles.height} x={x} y={y} className='home-filing flex items-center justify-center max-sm:static'>
         {siteContent.enableChristmas && (
           <>
             <img src='/images/christmas/snow-5.webp' alt='Christmas decoration' className='pointer-events-none absolute' style={{ width: 60, left: 2, bottom: 2, opacity: 0.6 }} />
@@ -45,7 +45,7 @@ export default function BeianCard() {
               href={icp.link || 'https://beian.miit.gov.cn/'} 
               target='_blank' 
               rel='noopener noreferrer'
-              className='text-black text-sm hover:underline transition-colors'
+              className='text-secondary hover:text-primary text-sm hover:underline transition-colors'
             >
               {icp.text}
             </Link>
@@ -66,7 +66,7 @@ export default function BeianCard() {
               href={publicSecurity.link || 'http://www.beian.gov.cn/'} 
               target='_blank' 
               rel='noopener noreferrer'
-              className='text-black text-sm hover:underline transition-colors'
+              className='text-secondary hover:text-primary text-sm hover:underline transition-colors'
             >
               {publicSecurity.text}
             </Link>
