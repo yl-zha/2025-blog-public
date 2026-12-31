@@ -56,11 +56,11 @@ export default function ArticleCard() {
 									key={`${blog.slug}-${i}`}
 									href={`/blog/${blog.slug}`}
 									style={{ width: 120, flexShrink: 0 }}
-									className='flex flex-col rounded-xl border border-transparent bg-white/40 p-1.5 transition-all hover:border-brand/30 hover:bg-white/60'>
+									className='flex flex-col rounded-xl border border-transparent p-1.5 transition-all hover:border-brand/30'>
 									{blog.cover ? (
 										<img src={blog.cover} alt='cover' className='rounded-lg border object-cover' style={{ width: '100%', height: 52 }} />
 									) : (
-										<div className='flex items-center justify-center rounded-lg bg-white/60 text-xs text-secondary' style={{ height: 52 }}>无封面</div>
+										<div className='flex items-center justify-center rounded-lg text-xs text-secondary' style={{ height: 52 }}>无封面</div>
 									)}
 									<div style={{ fontSize: 10, marginTop: 4, lineHeight: 1.2 }}>
 										<div className='text-xs font-medium truncate'>{blog.title || blog.slug}</div>
