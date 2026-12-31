@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef } from 'react'
 import Card from '@/components/card'
-import { getActiveThemeId, useConfigStore } from './stores/config-store'
+import { useConfigStore } from './stores/config-store'
 import { useCenterStore } from '@/hooks/use-center'
 import { CARD_SPACING } from '@/consts'
 import { HomeDraggableLayer } from './home-draggable-layer'
@@ -37,8 +37,6 @@ export default function RssReader() {
 	const hiCardStyles = cardStyles.hiCard
 	const show = cardStyles.rssReader?.enabled !== false
 	const center = useCenterStore()
-	const theme = getActiveThemeId(siteContent)
-	const isDark = theme === 'lotus-moonlight'
 
 	const [feeds, setFeeds] = useState<Feed[]>([])
 	const [currentFeedIndex, setCurrentFeedIndex] = useState(0)
@@ -80,11 +78,9 @@ export default function RssReader() {
 
 	if (!show || styles?.enabled === false) return null
 
-	// 主题下使用各自配色：深色主题用低透明度浅色块，浅色主题用低透明度暗色块
-	const tabBase = isDark
-		? 'border border-transparent bg-white/10 text-secondary hover:bg-white/16'
-		: 'border border-transparent bg-black/5 text-secondary hover:bg-black/8'
-	const tabActive = 'bg-brand text-white border border-transparent shadow-sm'
+	// 标签：未选中只留文字，选中用主题色胶囊
+	const tabBase = 'text-secondary hover:text-primary transition-colors'
+	const tabActive = 'bg-brand text-white shadow-sm'
 
 	return (
 		<HomeDraggableLayer cardKey='rssReader' x={x} y={y} width={styles?.width || 360} height={styles?.height || 400}>
