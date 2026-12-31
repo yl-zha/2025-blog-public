@@ -84,9 +84,6 @@ export default function RssReader() {
 	const tabBase = isDark
 		? 'border border-transparent bg-white/10 text-secondary hover:bg-white/16'
 		: 'border border-transparent bg-black/5 text-secondary hover:bg-black/8'
-	const itemBase = isDark
-		? 'bg-white/8 hover:bg-white/14'
-		: 'bg-black/4 hover:bg-black/7'
 	const tabActive = 'bg-brand text-white border border-transparent shadow-sm'
 
 	return (
@@ -133,14 +130,14 @@ export default function RssReader() {
 								<span>{currentFeed.error}</span>
 							</div>
 						) : (
-							<div className='space-y-2'>
+							<div>
 								{displayItems.map((item, index) => (
 									<a
 										key={index}
 										href={item.link}
 										target='_blank'
 										rel='noopener noreferrer'
-										className={`block rounded-lg p-2 transition-colors ${itemBase} border border-transparent`}
+										className='block border-b border-border/40 px-1 py-2 transition-colors last:border-b-0 hover:opacity-80'
 									>
 										<div className='truncate text-base font-medium text-primary'>{item.title}</div>
 										<div className='mt-0.5 text-xs text-secondary'>{item.pubDate}</div>
