@@ -1,8 +1,8 @@
 import type React from 'react'
-import { Bell, Image as ImageIcon, LayoutGrid, Link2, Rss, Settings2, Sliders, User } from 'lucide-react'
+import { Bell, Image as ImageIcon, LayoutGrid, Link2, Palette, Rss, Settings2, Sliders, User } from 'lucide-react'
 import type { ArtImageUploads, BackgroundImageUploads, FileItem, SocialButtonImageUploads } from './site-settings'
 
-export type SectionId = 'profile' | 'media' | 'social' | 'preferences' | 'layout' | 'extensions'
+export type SectionId = 'profile' | 'media' | 'social' | 'color' | 'preferences' | 'layout' | 'extensions'
 
 export const NAV_SECTIONS: Array<{
 	id: SectionId
@@ -14,6 +14,7 @@ export const NAV_SECTIONS: Array<{
 	{ id: 'profile', label: '基本资料', title: '基本资料', desc: '站点头像、浏览器图标、标题与备案信息', icon: User },
 	{ id: 'media', label: '视觉素材', title: '视觉素材', desc: '管理首页首图插画与全站背景图片', icon: ImageIcon },
 	{ id: 'social', label: '社交外链', title: '社交外链', desc: '配置首页展示的个人主页与联系方式', icon: Link2 },
+	{ id: 'color', label: '主题风格', title: '主题风格', desc: '一键切换全局配色、图形气质与背景氛围', icon: Palette },
 	{ id: 'preferences', label: '功能偏好', title: '功能偏好', desc: '控制时钟、摘要、圣诞与密码保护等开关', icon: Sliders },
 	{ id: 'layout', label: '首页布局', title: '首页布局', desc: '调整首页卡片尺寸、顺序、偏移与显示', icon: LayoutGrid },
 	{ id: 'extensions', label: '扩展设置', title: '扩展设置', desc: 'RSS 订阅源与挪车通知', icon: Settings2 }

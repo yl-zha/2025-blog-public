@@ -4,7 +4,8 @@ import { useState, useRef, useEffect } from 'react'
 import { toast } from 'sonner'
 import { DialogModal } from '@/components/dialog-modal'
 import { useAuthStore } from '@/hooks/use-auth'
-import { useConfigStore } from '../stores/config-store'
+import { getActiveThemeId, useConfigStore } from '../stores/config-store'
+import { applyThemeToDocument } from '@/config/themes'
 import { pushSiteContent } from '../services/push-site-content'
 import type { SiteContent, CardStyles } from '../stores/config-store'
 import {
@@ -22,6 +23,7 @@ import {
 import { HomeLayout } from './home-layout'
 import { PreferencesSection } from './preferences-section'
 import { ExtensionsSection } from './extensions-section'
+import { ThemeGallery } from './theme-gallery'
 import { LIGHT_SETTINGS_VARS, NAV_SECTIONS, revokeUploadUrls, type SectionId } from './constants'
 import { cn } from '@/lib/utils'
 import './settings-shell.css'
@@ -141,6 +143,7 @@ export default function ConfigDialog({ open, onClose }: ConfigDialogProps) {
 
 			setSiteContent(nextFormData)
 			setCardStyles(cardStylesData)
+			applyThemeToDocument(getActiveThemeId(nextFormData))
 			updateThemeVariables(nextFormData.theme)
 			if (typeof document !== 'undefined' && nextFormData.faviconVersion) {
 				const link = document.querySelector<HTMLLinkElement>('link[rel="icon"]')
@@ -168,6 +171,7 @@ export default function ConfigDialog({ open, onClose }: ConfigDialogProps) {
 				metaDescription.setAttribute('content', originalData.meta.description)
 			}
 		}
+		applyThemeToDocument(getActiveThemeId(originalData))
 		updateThemeVariables(originalData.theme)
 		resetUploadState()
 		onClose()
@@ -185,6 +189,7 @@ export default function ConfigDialog({ open, onClose }: ConfigDialogProps) {
 				metaDescription.setAttribute('content', formData.meta.description)
 			}
 		}
+		applyThemeToDocument(getActiveThemeId(formData))
 		updateThemeVariables(formData.theme)
 
 		onClose()
@@ -299,6 +304,8 @@ export default function ConfigDialog({ open, onClose }: ConfigDialogProps) {
 								/>
 							</div>
 						)}
+
+						{activeSection === 'color' && <ThemeGallery formData={formData} setFormData={setFormData} />}
 
 						{activeSection === 'preferences' && <PreferencesSection formData={formData} setFormData={setFormData} />}
 

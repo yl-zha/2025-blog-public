@@ -1,16 +1,21 @@
 import { create } from 'zustand'
 import siteContent from '@/config/site-content.json'
 import cardStyles from '@/config/card-styles.json'
+import { DEFAULT_THEME_ID, getThemePreset, type ThemeId } from '@/config/themes'
 
 export type SiteContent = typeof siteContent & {
-	/** 可选：设置中心写入的主题标识（不写不影响原有 theme 字段） */
-	themeId?: string
+	/** 可选：主题标识（不写时由 theme 字段颜色决定，写入后由主题预设驱动） */
+	themeId?: ThemeId
 	/** 可选：头像/图标更换后的缓存版本号 */
 	avatarVersion?: number
 	faviconVersion?: number
 }
 
 export type CardStyles = typeof cardStyles
+
+export function getActiveThemeId(content?: Partial<SiteContent>): ThemeId {
+	return getThemePreset(content?.themeId ?? DEFAULT_THEME_ID).id
+}
 
 export function getAvatarUrl(content?: Partial<SiteContent>): string {
 	return content?.avatarVersion ? `/images/avatar.png?v=${content.avatarVersion}` : '/images/avatar.png'

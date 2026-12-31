@@ -1,12 +1,14 @@
 'use client'
-import { PropsWithChildren } from 'react'
+import { PropsWithChildren, useEffect } from 'react'
 import { useCenterInit } from '@/hooks/use-center'
+import { ThemeBackground } from './backgrounds/theme-background'
 import BlurredBubblesBackground from './backgrounds/blurred-bubbles'
 import NavCard from '@/components/nav-card'
 import { Toaster } from 'sonner'
 import { CircleCheckIcon, InfoIcon, Loader2Icon, OctagonXIcon, TriangleAlertIcon } from 'lucide-react'
 import { useSize, useSizeInit } from '@/hooks/use-size'
-import { useConfigStore } from '@/app/(home)/stores/config-store'
+import { getActiveThemeId, useConfigStore } from '@/app/(home)/stores/config-store'
+import { applyThemeToDocument } from '@/config/themes'
 import { ScrollTopButton } from '@/components/scroll-top-button'
 import { usePathname } from 'next/navigation'
 import MusicCard from '@/components/music-card'
@@ -18,6 +20,11 @@ export default function Layout({ children }: PropsWithChildren) {
 	useSizeInit()
 	const { cardStyles, siteContent, regenerateKey } = useConfigStore()
 	const { maxSM, init } = useSize()
+	const activeThemeId = getActiveThemeId(siteContent)
+
+	useEffect(() => {
+		applyThemeToDocument(activeThemeId)
+	}, [activeThemeId])
 
 	const backgroundImages = (siteContent.backgroundImages ?? []) as Array<{ id: string; url: string }>
 	const currentBackgroundImageId = siteContent.currentBackgroundImageId
@@ -42,7 +49,7 @@ export default function Layout({ children }: PropsWithChildren) {
 					} as React.CSSProperties
 				}
 			/>
-			{currentBackgroundImage && (
+			{currentBackgroundImage ? (
 				<div
 					className='fixed inset-0 z-0 overflow-hidden'
 					style={{
@@ -52,8 +59,11 @@ export default function Layout({ children }: PropsWithChildren) {
 						backgroundRepeat: 'no-repeat'
 					}}
 				/>
+			) : siteContent.themeId ? (
+				<ThemeBackground themeId={activeThemeId} bubbleColors={siteContent.backgroundColors} regenerateKey={regenerateKey} />
+			) : (
+				<BlurredBubblesBackground colors={siteContent.backgroundColors} regenerateKey={regenerateKey} />
 			)}
-			<BlurredBubblesBackground colors={siteContent.backgroundColors} regenerateKey={regenerateKey} />
 
 			<main className={isHome ? 'relative z-10 h-full' : 'relative z-10 h-full pl-16 max-sm:pl-0'}>
 				{children}
