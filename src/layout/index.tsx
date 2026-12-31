@@ -1,6 +1,7 @@
 'use client'
 import { PropsWithChildren, useEffect } from 'react'
 import { useCenterInit } from '@/hooks/use-center'
+import dynamic from 'next/dynamic'
 import { ThemeBackground } from './backgrounds/theme-background'
 import BlurredBubblesBackground from './backgrounds/blurred-bubbles'
 import NavCard from '@/components/nav-card'
@@ -13,6 +14,8 @@ import { ScrollTopButton } from '@/components/scroll-top-button'
 import { BambooScrollRail } from '@/components/bamboo-scroll-rail'
 import { usePathname } from 'next/navigation'
 import MusicCard from '@/components/music-card'
+
+const WeatherFxBackground = dynamic(() => import('@/components/weather/WeatherFxBackground'), { ssr: false })
 
 export default function Layout({ children }: PropsWithChildren) {
 	const pathname = usePathname()
@@ -31,6 +34,8 @@ export default function Layout({ children }: PropsWithChildren) {
 	const currentBackgroundImageId = siteContent.currentBackgroundImageId
 	const currentBackgroundImage =
 		currentBackgroundImageId && currentBackgroundImageId.trim() ? backgroundImages.find(item => item.id === currentBackgroundImageId) : null
+	const weather = siteContent.weather
+	const weatherOn = Boolean(weather?.enabled)
 
 	return (
 		<>
@@ -65,6 +70,8 @@ export default function Layout({ children }: PropsWithChildren) {
 			) : (
 				<BlurredBubblesBackground colors={siteContent.backgroundColors} regenerateKey={regenerateKey} />
 			)}
+
+			{weatherOn && <WeatherFxBackground place={{ city: weather?.city, lat: weather?.lat, lon: weather?.lon }} />}
 
 			<main className={isHome ? 'relative z-10 h-full' : 'relative z-10 h-full pl-16 max-sm:pl-0'}>
 				{children}

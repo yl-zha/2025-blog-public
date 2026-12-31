@@ -3,12 +3,21 @@ import siteContent from '@/config/site-content.json'
 import cardStyles from '@/config/card-styles.json'
 import { DEFAULT_THEME_ID, getThemePreset, type ThemeId } from '@/config/themes'
 
+export type WeatherConfig = {
+	enabled?: boolean
+	city?: string
+	lat?: number
+	lon?: number
+}
+
 export type SiteContent = Omit<typeof siteContent, 'themeId'> & {
 	/** 可选：主题标识（不写时由 theme 字段颜色决定，写入后由主题预设驱动） */
 	themeId?: ThemeId
 	/** 可选：头像/图标更换后的缓存版本号 */
 	avatarVersion?: number
 	faviconVersion?: number
+	/** 可选：动态天气（开关 + 位置） */
+	weather?: WeatherConfig
 }
 
 export type CardStyles = typeof cardStyles

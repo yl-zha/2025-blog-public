@@ -1,8 +1,8 @@
 import type React from 'react'
-import { Bell, Image as ImageIcon, LayoutGrid, Link2, Palette, Rss, Settings2, Sliders, User } from 'lucide-react'
+import { Bell, CloudSun, Image as ImageIcon, LayoutGrid, Link2, Palette, Rss, Settings2, Sliders, User } from 'lucide-react'
 import type { ArtImageUploads, BackgroundImageUploads, FileItem, SocialButtonImageUploads } from './site-settings'
 
-export type SectionId = 'profile' | 'media' | 'social' | 'color' | 'preferences' | 'layout' | 'extensions'
+export type SectionId = 'profile' | 'media' | 'social' | 'color' | 'weather' | 'preferences' | 'layout' | 'extensions'
 
 export const NAV_SECTIONS: Array<{
 	id: SectionId
@@ -15,6 +15,7 @@ export const NAV_SECTIONS: Array<{
 	{ id: 'media', label: '视觉素材', title: '视觉素材', desc: '管理首页首图插画与全站背景图片', icon: ImageIcon },
 	{ id: 'social', label: '社交外链', title: '社交外链', desc: '配置首页展示的个人主页与联系方式', icon: Link2 },
 	{ id: 'color', label: '主题风格', title: '主题风格', desc: '一键切换全局配色、图形气质与背景氛围', icon: Palette },
+	{ id: 'weather', label: '动态天气', title: '动态天气', desc: '按所选城市的实时天气渲染雨、雪、玻璃水滴与闪电背景', icon: CloudSun },
 	{ id: 'preferences', label: '功能偏好', title: '功能偏好', desc: '控制时钟、摘要、圣诞与密码保护等开关', icon: Sliders },
 	{ id: 'layout', label: '首页布局', title: '首页布局', desc: '调整首页卡片尺寸、顺序、偏移与显示', icon: LayoutGrid },
 	{ id: 'extensions', label: '扩展设置', title: '扩展设置', desc: 'RSS 订阅源与挪车通知', icon: Settings2 }

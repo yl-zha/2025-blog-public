@@ -24,6 +24,7 @@ import { HomeLayout } from './home-layout'
 import { PreferencesSection } from './preferences-section'
 import { ExtensionsSection } from './extensions-section'
 import { ThemeGallery } from './theme-gallery'
+import { WeatherSection } from './weather-section'
 import { LIGHT_SETTINGS_VARS, NAV_SECTIONS, revokeUploadUrls, type SectionId } from './constants'
 import { cn } from '@/lib/utils'
 import './settings-shell.css'
@@ -306,6 +307,8 @@ export default function ConfigDialog({ open, onClose }: ConfigDialogProps) {
 						)}
 
 						{activeSection === 'color' && <ThemeGallery formData={formData} setFormData={setFormData} />}
+
+						{activeSection === 'weather' && <WeatherSection formData={formData} setFormData={setFormData} />}
 
 						{activeSection === 'preferences' && <PreferencesSection formData={formData} setFormData={setFormData} />}
 
