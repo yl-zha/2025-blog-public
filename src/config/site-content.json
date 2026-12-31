@@ -5,22 +5,19 @@
 		"username": "ylzha"
 	},
 	"theme": {
-		"colorBrand": "#35bfab",
-		"colorPrimary": "#334f52",
-		"colorSecondary": "#7b888e",
-		"colorBrandSecondary": "#1fc9e7",
-		"colorBg": "#eeeeee",
-		"colorBorder": "#ffffff",
-		"colorCard": "#ffffff66",
-		"colorArticle": "#ffffffcc"
+		"colorBrand": "#9ce4cd",
+		"colorBrandSecondary": "#ffb9b6",
+		"colorPrimary": "#f5f4e7",
+		"colorSecondary": "#b1ccca",
+		"colorBg": "#0b2030",
+		"colorBorder": "rgba(165, 222, 207, 0.26)",
+		"colorCard": "rgba(12, 41, 51, 0.84)",
+		"colorArticle": "rgba(12, 33, 44, 0.97)"
 	},
 	"backgroundColors": [
-		"#EDDD62",
-		"#9EE7D1",
-		"#84D68A",
-		"#EDDD62",
-		"#88E6E5",
-		"#a7f3d0"
+		"#0b2030",
+		"#23565c",
+		"#091923"
 	],
 	"artImages": [
 		{
@@ -97,7 +94,7 @@
 	"enableCategories": true,
 	"currentHatIndex": 3,
 	"hatFlipped": false,
-	"enableChristmas": true,
+	"enableChristmas": false,
 	"passwordProtection": {
 		"enabled": true,
 		"items": [
@@ -132,5 +129,6 @@
 			"url": "https://pc.sysbbs.com/forum.php?mod=rss&fid=2&auth=7a40ytnb1M3hBzk6u%2BRgrV0%2B%2B69YX9H8%2BWVitpZc7mGz%2FgKsFiEH%2FUb%2FYrMQ",
 			"title": "源论坛"
 		}
-	]
+	],
+	"themeId": "lotus-moonlight"
 }

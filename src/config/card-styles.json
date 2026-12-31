@@ -3,8 +3,8 @@
 		"width": 354,
 		"height": 249,
 		"order": 3,
-		"offsetX": -182,
-		"offsetY": -362,
+		"offsetX": -181,
+		"offsetY": -396,
 		"enabled": true
 	},
 	"hiCard": {
@@ -21,7 +21,7 @@
 		"offset": 92,
 		"order": 4,
 		"offsetX": 209,
-		"offsetY": -269,
+		"offsetY": -285,
 		"enabled": true
 	},
 	"calendarCard": {
@@ -69,8 +69,8 @@
 		"height": 42,
 		"width": 180,
 		"order": 8,
-		"offsetX": 214,
-		"offsetY": -328,
+		"offsetX": 215,
+		"offsetY": -351,
 		"enabled": true
 	},
 	"navCard": {
@@ -110,7 +110,7 @@
 		"height": 360,
 		"order": 9,
 		"offsetX": -175,
-		"offsetY": -96,
+		"offsetY": -112,
 		"enabled": true
 	}
 }
