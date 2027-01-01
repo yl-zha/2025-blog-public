@@ -31,6 +31,16 @@ export const LIGHT_SETTINGS_VARS: Record<string, string> = {
 	'--color-brand-secondary': '#9ce4cd'
 }
 
+export const DARK_SETTINGS_VARS: Record<string, string> = {
+	'--color-primary': '#f5f4e7',
+	'--color-secondary': '#b1ccca',
+	'--color-border': 'rgba(156, 228, 205, 0.22)',
+	'--color-card': '#153845',
+	'--color-bg': '#102d39',
+	'--color-brand': '#9ce4cd',
+	'--color-brand-secondary': '#ffb9b6'
+}
+
 export const FEATURE_SWITCHES: Array<{
 	key: 'clockShowSeconds' | 'summaryInContent' | 'hideEditButton' | 'isCachePem' | 'enableCategories' | 'enableChristmas'
 	label: string

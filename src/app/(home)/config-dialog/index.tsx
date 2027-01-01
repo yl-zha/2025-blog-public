@@ -5,7 +5,7 @@ import { toast } from 'sonner'
 import { DialogModal } from '@/components/dialog-modal'
 import { useAuthStore } from '@/hooks/use-auth'
 import { getActiveThemeId, useConfigStore } from '../stores/config-store'
-import { applyThemeToDocument } from '@/config/themes'
+import { applyThemeToDocument, getThemePreset } from '@/config/themes'
 import { pushSiteContent } from '../services/push-site-content'
 import type { SiteContent, CardStyles } from '../stores/config-store'
 import {
@@ -25,9 +25,10 @@ import { PreferencesSection } from './preferences-section'
 import { ExtensionsSection } from './extensions-section'
 import { ThemeGallery } from './theme-gallery'
 import { WeatherSection } from './weather-section'
-import { LIGHT_SETTINGS_VARS, NAV_SECTIONS, revokeUploadUrls, type SectionId } from './constants'
+import { DARK_SETTINGS_VARS, LIGHT_SETTINGS_VARS, NAV_SECTIONS, revokeUploadUrls, type SectionId } from './constants'
 import { cn } from '@/lib/utils'
 import './settings-shell.css'
+import './bamboo-settings.css'
 
 interface ConfigDialogProps {
 	open: boolean
@@ -198,10 +199,14 @@ export default function ConfigDialog({ open, onClose }: ConfigDialogProps) {
 
 	const currentMeta = NAV_SECTIONS.find(s => s.id === activeSection) || NAV_SECTIONS[0]
 	const buttonText = isAuth ? '保存更改' : '导入密钥并保存'
-	const dialogStyle = {
-		...LIGHT_SETTINGS_VARS,
-		'--color-brand': formData.theme?.colorBrand || LIGHT_SETTINGS_VARS['--color-brand']
-	} as unknown as React.CSSProperties
+	const theme = getThemePreset(getActiveThemeId(formData))
+	const isBamboo = theme.id === 'bamboo-ink'
+	const dialogStyle = isBamboo
+		? undefined
+		: ({
+				...(theme.isDark ? DARK_SETTINGS_VARS : LIGHT_SETTINGS_VARS),
+				'--color-brand': formData.theme?.colorBrand || (theme.isDark ? DARK_SETTINGS_VARS : LIGHT_SETTINGS_VARS)['--color-brand']
+			} as unknown as React.CSSProperties)
 
 	return (
 		<>
@@ -222,7 +227,12 @@ export default function ConfigDialog({ open, onClose }: ConfigDialogProps) {
 				onClose={handleCancel}
 				style={dialogStyle}
 				className={cn(
-					'settings-shell flex h-[82vh] max-h-[760px] w-[860px] max-w-[94vw] flex-col overflow-hidden rounded-[24px] border border-slate-200/90 bg-[#f8fafc] font-sans text-[#0f172a] antialiased shadow-2xl md:flex-row'
+					'settings-shell flex h-[82vh] max-h-[760px] w-[860px] max-w-[94vw] flex-col overflow-hidden rounded-[24px] border font-sans antialiased shadow-2xl md:flex-row',
+					isBamboo
+						? 'settings-bamboo'
+						: theme.isDark
+							? 'settings-dark border-sky-400/25 bg-[#102d39] text-[#f5f4e7]'
+							: 'border-slate-200/90 bg-[#f8fafc] text-[#0f172a]'
 				)}>
 				{/* Left sidebar rail */}
 				<aside className='flex shrink-0 flex-row gap-1 overflow-x-auto border-b border-slate-200/80 bg-[#eff3f7] p-3 md:w-[196px] md:flex-col md:border-r md:border-b-0 md:p-4'>
