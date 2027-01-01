@@ -21,6 +21,7 @@ import { toast } from 'sonner'
 import ConfigDialog from './config-dialog/index'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import SnowfallBackground from '@/layout/backgrounds/snowfall'
+import { PasswordDialog } from '@/components/password-dialog'
 
 /** 可见时才渲染子组件，避免首屏加载过多 motion 动画 */
 function LazyMount({ children, className = '' }: { children: React.ReactNode; className?: string }) {
@@ -53,6 +54,9 @@ export default function Home() {
 	const { maxSM } = useSize()
 	const { cardStyles, configDialogOpen, setConfigDialogOpen, siteContent } = useConfigStore()
 	const [opening, setOpening] = useState(() => getActiveThemeId(siteContent) === 'bamboo-ink')
+	const [pendingShortcut, setPendingShortcut] = useState(false)
+	const shortcutPassword = siteContent.passwordProtection?.password || ''
+	const needsShortcutPassword = Boolean(shortcutPassword)
 
 	useLayoutEffect(() => {
 		if (!opening) return
@@ -93,7 +97,11 @@ export default function Home() {
 		const handleKeyDown = (e: KeyboardEvent) => {
 			if ((e.ctrlKey || e.metaKey) && (e.key === 'l' || e.key === ',')) {
 				e.preventDefault()
-				setConfigDialogOpen(true)
+				if (needsShortcutPassword) {
+					setPendingShortcut(true)
+				} else {
+					setConfigDialogOpen(true)
+				}
 			}
 		}
 
@@ -101,7 +109,7 @@ export default function Home() {
 		return () => {
 			window.removeEventListener('keydown', handleKeyDown)
 		}
-	}, [setConfigDialogOpen])
+	}, [needsShortcutPassword, setConfigDialogOpen])
 
 	return (
 		<>
@@ -159,6 +167,15 @@ export default function Home() {
 			</div>
 
 			{siteContent.enableChristmas && <SnowfallBackground zIndex={2} count={!maxSM ? 125 : 20} />}
+			<PasswordDialog
+				open={pendingShortcut}
+				password={shortcutPassword}
+				onSuccess={() => {
+					setPendingShortcut(false)
+					setConfigDialogOpen(true)
+				}}
+				onCancel={() => setPendingShortcut(false)}
+			/>
 			<ConfigDialog open={configDialogOpen} onClose={() => setConfigDialogOpen(false)} />
 		</>
 	)
